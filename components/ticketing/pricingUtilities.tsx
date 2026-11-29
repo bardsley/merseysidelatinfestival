@@ -187,4 +187,10 @@ const passInCombination = (pass:Pass, combinations: string[]) => {
   return subSet.isSubsetOf(superSet)
 
 }
-export { calculateTotalCost, passOrTicket, optionsToPassArray, availableOptionsForDay, isAllDayOptions, isAllPassOptions, priceForPassCombination, itemsFromPassCombination, priceForIndividualItems, itemsNotCovered, getBestCombination, priceIds, thingsToAccess, mapItemsToAccessArray, passInCombination}
+// Formats a price for display: whole numbers as-is, otherwise to 2 decimal places
+const formatPrice = (value: number) => {
+  const rounded = Math.round((Number(value) + Number.EPSILON) * 100) / 100
+  return rounded % 1 !== 0 ? rounded.toFixed(2) : rounded.toString()
+}
+
+export { formatPrice, calculateTotalCost, passOrTicket, optionsToPassArray, availableOptionsForDay, isAllDayOptions, isAllPassOptions, priceForPassCombination, itemsFromPassCombination, priceForIndividualItems, itemsNotCovered, getBestCombination, priceIds, thingsToAccess, mapItemsToAccessArray, passInCombination}

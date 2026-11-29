@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useFormStatus } from "react-dom"
 import Cell from './Cell';
 import { initialSelectedOptions, fullPassName } from './pricingDefaults'
-import { calculateTotalCost, passOrTicket, getBestCombination, itemsFromPassCombination, itemListToOptions, addToOptions } from './pricingUtilities'
+import { calculateTotalCost, passOrTicket, getBestCombination, itemsFromPassCombination, itemListToOptions, addToOptions, formatPrice } from './pricingUtilities'
 import type { PartialSelectedOptions } from './pricingTypes'
 import PassCards from './passes'
 import { OptionsTable } from './OptionsTable';
@@ -153,8 +153,8 @@ const PricingTable = ({fullPassFunction,scrollToElement}:{fullPassFunction?:Func
                 <p>{packages.length == 1 && packages[0] == fullPassName ?  "Best deal" : "Best option for you"}</p>
                 <h2 className='text-2xl'>{packages.map((packageName) => `${packageName} ${passOrTicket(packageName)}`).join(', ').replace('Saturday Dinner Ticket','Dinner Ticket')}</h2>
                 <h2 className='text-3xl font-bold'>
-                  { totalCost - packageCost > 0 || singleDiscountValid ? (<span className='line-through mr-2'>£{totalCost % 1 != 0 ? totalCost.toFixed(2) : totalCost}</span>) : null }  
-                  <span >£{ singleDiscountValid.test(packages[0])  ? packageCost*0.8 : packageCost % 1 !=0 ? packageCost.toFixed(2) : packageCost}</span>
+                  { totalCost - packageCost > 0 || singleDiscountValid ? (<span className='line-through mr-2'>£{formatPrice(totalCost)}</span>) : null }  
+                  <span >£{formatPrice(singleDiscountValid.test(packages[0]) ? packageCost*0.8 : packageCost)}</span>
                   </h2>
                 {
                   singleItemDiscount ? 
@@ -162,7 +162,7 @@ const PricingTable = ({fullPassFunction,scrollToElement}:{fullPassFunction?:Func
                     : null
                 }
                 { totalCost - packageCost > 0 ? 
-                  (<p>Saving you £{(totalCost - packageCost) % 1 !=0 ?  (totalCost - packageCost).toFixed(2) : (totalCost - packageCost)} on the full cost of those options!</p>) 
+                  (<p>Saving you £{formatPrice(totalCost - packageCost)} on the full cost of those options!</p>) 
                   : null }
 
                 

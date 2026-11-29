@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from "react";
-import {getBestCombination,priceIds } from "@components/ticketing/pricingUtilities"
+import {getBestCombination,priceIds,formatPrice } from "@components/ticketing/pricingUtilities"
 import MealPreferences, { blankPreferences } from "@components/preferences/MealPreferences"
 import {Container} from "@components/layout/container"
 import {Icon} from "@components/icon"
@@ -74,7 +74,7 @@ export default function CheckoutClient() {
           <Icon data={{name: "BiCart", color: "purple", style: "circle", size: "medium"}} className="mr-2 border border-richblack-700"></Icon>
           {student ? "Student " : null}Passes selected
         </h2>
-        {bestCombo.options.join(', ')} : £{bestCombo.price}
+        {bestCombo.options.join(', ')} : £{formatPrice(bestCombo.price)}
         {bestCombo.options.length == 1 && singleDiscountValid.test(bestCombo.options[0]) ? " - 20% Single Discount" : null}
         {/* {JSON.stringify(stripeProducts) } */}
       </Container>
