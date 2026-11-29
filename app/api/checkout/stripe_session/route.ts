@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
       quantity: 1 //TODO This should come from the client eventually
     }
   })
-  const promotion = data.single_discount ? {discounts: [{coupon: process.env.STRIPE_SINGLE_DISCOUNT_COUPON}]} : { allow_promotion_codes: true }
+  const promotion = data.single_discount && data.products.length == 1 ? {discounts: [{coupon: process.env.STRIPE_SINGLE_DISCOUNT_COUPON}]} : { allow_promotion_codes: true }
 
   const checkoutSessionObject = {
     ui_mode: 'embedded',
