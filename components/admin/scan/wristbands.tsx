@@ -10,6 +10,7 @@ export type WristBandKey =
   | 'meal'
   | 'friday'
   | 'artist'
+  | 'artistGuest'
   | 'staff'
   | 'fullPass'
   | 'partyPass'
@@ -49,13 +50,14 @@ export const WRISTBANDS: WristBand[] = [
   { key: 'meal',          colour: "bg-white text-black",               name: "Dinner - Ticket", icon: <TicketIcon className="w-8 h-8"/> },
   { key: 'friday',        colour: "bg-black border border-gray-600",   name: "Friday - Stamp",  icon: <BiSolidBadgeCheck className="w-8 h-8"/> },
   { key: 'artist',        colour: "bg-gray-300 text-black",                       name: "Artist Pass - Plastic" },
+  { key: 'artistGuest',   colour: "bg-purple-600 text-white",            name: "Artist Guest Pass - Plastic" },
   { key: 'staff',         colour: "bg-green-400 text-black",                       name: "Staff/Volunteer Pass - Plastic" },
   { key: 'fullPass',      colour: "bg-purple-600 text-white",            name: "Full Pass - Plastic" },
   { key: 'partyPass',     colour: "bg-pink-600",                     name: "Party Pass - Plastic Sparkly" },
-  { key: 'classPass',     colour: "bg-yellow-400 text-black",          name: "Class Pass - Plastipaper" },
+  { key: 'classPass',     colour: "bg-blue-800",                       name: "Class Pass - Plastipaper" },
   { key: 'saturdayPass',  colour: "bg-orange-700",                     name: "Saturday Pass - Plastic" },
   { key: 'saturdayClass', colour: "bg-pink-400 text-white",            name: "Saturday Class - Paper" },
-  { key: 'saturdayParty', colour: "bg-blue-800",                      name: "Saturday Party - Plastipaper" },
+  { key: 'saturdayParty', colour: "bg-yellow-400 text-black",                      name: "Saturday Party - Plastipaper" },
   { key: 'sundayPass',    colour: "bg-blue-500 text-white",          name: "Sunday Pass - Plastic" },
   { key: 'sundayClass',   colour: "bg-orange-400",                      name: "Sunday Class - Neon Paper" },
   { key: 'sundayParty',   colour: "bg-pink-600",                       name: "Sunday Party - Plastipaper" },
@@ -73,10 +75,11 @@ export const accessToWristbandKeys = (accessCode: number[] = [], line_items: lin
   const meal = access(2)
   const friday = access(0)
 
-  const artist = hasItem(line_items, /Artist/)
+  const artistGuest = hasItem(line_items, /Artist\sGuest/)
+  const artist = hasItem(line_items, /Artist/) && !artistGuest
   const staffPass = hasItem(line_items, /Staff/, /Volunteer/)
   const fullPass = hasItem(line_items, /Full/)
-  const fullPassLike = artist || staffPass || fullPass
+  const fullPassLike = artist || artistGuest || staffPass || fullPass
 
   // Note: && binds tighter than ||, so each is "named line item OR (access combination AND not full-pass-like)"
   const partyPass = hasItem(line_items, /Party\sPass/) || (access(0) && access(3) && access(5) && !fullPassLike)
@@ -90,8 +93,9 @@ export const accessToWristbandKeys = (accessCode: number[] = [], line_items: lin
 
   const flags: Record<WristBandKey, boolean> = {
     meal,
-    friday: friday && !artist && !staffPass && !fullPass && !partyPass,
+    friday: friday && !artist && !artistGuest && !staffPass && !fullPass && !partyPass,
     artist,
+    artistGuest,
     staff: staffPass,
     fullPass,
     partyPass,

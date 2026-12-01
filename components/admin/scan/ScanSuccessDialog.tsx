@@ -36,6 +36,7 @@ const ScanSuccessDialog = ({scan,onClick}) => {
         <div className="p-4">  
           <h1 className="text-2xl md:text-5xl font-bold leading-none break-words">{attendee.full_name}</h1>
           <h2 className="text-lg md:text-2xl">{attendee.ticket_number}</h2>
+          {attendee.line_items?.length ? <p className="text-base md:text-xl mt-1">{attendee.line_items.map((item) => item.description).join(', ')}</p> : null}
         </div>
         <div className="-mx-1">
         { checked_in ? <div className="bg-chillired-300 text-xl flex flex-col justify-center items-center rounded w-full p-4 mb-2">
