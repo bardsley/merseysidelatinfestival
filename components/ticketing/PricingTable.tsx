@@ -13,6 +13,7 @@ import symmetricDifference from 'set.prototype.symmetricdifference'
 import difference from 'set.prototype.difference'
 import { HiBellAlert } from 'react-icons/hi2';
 import { singleDiscountValid } from './pricingDefaultsDynamic'
+import { isSingleDiscount } from './singleDiscount'
 // import { getNamedRouteRegex } from 'next/dist/shared/lib/router/utils/route-regex';
 symmetricDifference.shim();
 difference.shim();
@@ -95,7 +96,7 @@ const PricingTable = ({fullPassFunction,scrollToElement}:{fullPassFunction?:Func
   const cellClasses = 'border border-gray-600 text-center py-2 px-3 md:py-2 md:px-4 ';
   const headerClasses = cellClasses.replaceAll('border-gray-600','border-chillired-400')
   const toggleCellClasses = "bg-merseyblue-900 text-white " +  cellClasses 
-  const singleItemDiscount = packages.length == 1 && singleDiscountValid.test(packages[0])
+  const singleItemDiscount = isSingleDiscount(packages)
 
   return (
     <div className="table-container w-full flex justify-center flex-col md:pt-12 max-w-full lg:mx-auto md:mx-3 col-span-5 text-xs md:text-base">

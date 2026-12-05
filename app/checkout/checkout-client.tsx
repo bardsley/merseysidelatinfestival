@@ -6,7 +6,7 @@ import {Container} from "@components/layout/container"
 import {Icon} from "@components/icon"
 import { ExclamationCircleIcon } from '@heroicons/react/20/solid'
 import { HiBellAlert } from 'react-icons/hi2';
-import { singleDiscountValid } from '@components/ticketing/pricingDefaultsDynamic';
+import { isSingleDiscount } from '@components/ticketing/singleDiscount';
 
 import StripeForm from "./stripe"
 
@@ -75,7 +75,7 @@ export default function CheckoutClient() {
           {student ? "Student " : null}Passes selected
         </h2>
         {bestCombo.options.join(', ')} : £{formatPrice(bestCombo.price)}
-        {bestCombo.options.length == 1 && singleDiscountValid.test(bestCombo.options[0]) ? " - 20% Single Discount" : null}
+        {isSingleDiscount(bestCombo.options) ? " - 20% Single Discount" : null}
         {/* {JSON.stringify(stripeProducts) } */}
       </Container>
 
@@ -154,12 +154,12 @@ export default function CheckoutClient() {
         Payment
       </h2>
       {dinnerInfoProvided && userData.email && stripeReady && steps.details && ( steps.meal || !dinnerInfoRequired)  ?
-        <StripeForm userData={userData} preferences={preferences} products={stripeProducts} single_discount={bestCombo.options.length == 1 && singleDiscountValid.test(bestCombo.options[0])}></StripeForm>
+        <StripeForm userData={userData} preferences={preferences} products={stripeProducts} single_discount={isSingleDiscount(bestCombo.options)}></StripeForm>
         : <div className="text-center">
           <h2 className="text-2xl">Not Ready for payment</h2>
           <p>Payment form will load once you have finished editing the above information</p>
           <div className='flex items-center justify-center'>
-            {bestCombo.options.length == 1 && singleDiscountValid.test(bestCombo.options[0]) 
+            {isSingleDiscount(bestCombo.options) 
               ? <div className='font-bold mt-3 bg-green-500 text-white border-3 rounded w-auto inline-block p-2'><HiBellAlert className='h-6 w-6 inline-block mr-2'/>20% promotion auto added at checkout!</div>
               : <div className='font-bold mt-3 bg-green-500 text-white border-3 rounded w-auto inline-block p-2'><HiBellAlert className='h-6 w-6 inline-block mr-2'/>Add promotion codes at checkout!</div>
             }

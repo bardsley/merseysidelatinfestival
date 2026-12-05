@@ -1,5 +1,6 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 import { NextRequest, NextResponse } from 'next/server'
+import { singleDiscountEnabled } from '@components/ticketing/singleDiscount'
 
 
 export async function POST(request: NextRequest) {
@@ -19,7 +20,7 @@ export async function POST(request: NextRequest) {
       quantity: 1 //TODO This should come from the client eventually
     }
   })
-  const promotion = data.single_discount && data.products.length == 1 ? {discounts: [{coupon: process.env.STRIPE_SINGLE_DISCOUNT_COUPON}]} : { allow_promotion_codes: true }
+  const promotion = singleDiscountEnabled && data.single_discount && data.products.length == 1 ? {discounts: [{coupon: process.env.STRIPE_SINGLE_DISCOUNT_COUPON}]} : { allow_promotion_codes: true }
 
   const checkoutSessionObject = {
     ui_mode: 'embedded',
