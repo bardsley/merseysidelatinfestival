@@ -16,11 +16,6 @@
         "href": "home",
         "label": "Home",
         "visible": false
-      },
-      {
-        "href": "https://2027.merseysidelatinfestival.co.uk",
-        "label": "2027 Tickets",
-        "visible": true
       }
     ]
   },
