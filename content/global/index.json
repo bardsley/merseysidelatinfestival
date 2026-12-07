@@ -10,42 +10,12 @@
       {
         "href": "feedback",
         "label": "Feedback",
-        "visible": false
+        "visible": true
       },
       {
         "href": "home",
         "label": "Home",
         "visible": false
-      },
-      {
-        "href": "timetable",
-        "label": "Timetable",
-        "visible": true
-      },
-      {
-        "href": "artists",
-        "label": "Artists",
-        "visible": false
-      },
-      {
-        "href": "tickets",
-        "label": "Tickets",
-        "visible": true
-      },
-      {
-        "href": "meal",
-        "label": "Meal",
-        "visible": true
-      },
-      {
-        "href": "accomodation",
-        "label": "Hotel",
-        "visible": true
-      },
-      {
-        "href": "charity",
-        "label": "Charity",
-        "visible": true
       }
     ]
   },
